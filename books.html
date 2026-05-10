@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 4b - Books JSON</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h2, h3 { color: #333; }
+    </style>
+</head>
+<body>
+    <h1>Lab 4b - JSON & jQuery</h1>
+    <div id="output"></div>
+
+    <script>
+        $(document).ready(function() {
+            $.getJSON("books.json", function(data) {
+                
+                // (a) Title of the first book
+                console.log("(a) Title of first book:", data.books[0].title);
+                
+                // (b) Author of the second book
+                console.log("(b) Author of second book:", data.books[1].author);
+                
+                // (c) Genres of all books
+                console.log("(c) Genres of all books:");
+                data.books.forEach(book => {
+                    console.log(`- ${book.title}: ${book.genres.join(", ")}`);
+                });
+
+                // Display nicely on the page
+                let html = `<h2>First Book Title: ${data.books[0].title}</h2>`;
+                html += `<p><strong>Second Book Author:</strong> ${data.books[1].author}</p>`;
+                html += `<h3>All Genres:</h3><ul>`;
+                
+                data.books.forEach(book => {
+                    html += `<li><strong>${book.title}</strong>: ${book.genres.join(", ")}</li>`;
+                });
+                
+                html += `</ul>`;
+                $("#output").html(html);
+            }).fail(function() {
+                console.error("Failed to load books.json");
+            });
+        });
+    </script>
+</body>
+</html>
